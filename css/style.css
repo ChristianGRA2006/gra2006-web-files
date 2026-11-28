@@ -28,13 +28,14 @@
 }
 
    body {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arvo, "Times New Roman", sans-serif;
   font-size: 100%;
   line-height: 1.6;
   color: #222222;
   background-color: #e7e3ed;
   margin: 0;
 }
+
 
 
 h1   { font-size: 1rem; }
@@ -274,8 +275,8 @@ font-size: 2rem;}
 form {
   max-width: 500px;
   margin: auto;
-  background-color:beige
-  padding: 20px
+  background-color:beige;
+  padding: 20px;
 }
 
 label {
@@ -439,4 +440,24 @@ input:user-invalid, textarea:user-invalid {
 form {
   max-width: 500px;
   margin: auto;
+}
+
+/* ---------- 15 Dark mode switch ---------- */
+.theme-demo {
+  border-radius: 10px; padding: 14px; background: #fbfaf7; color: #1d232b;
+  border: 1px solid #ddd8cf; transition: background .4s ease, color .4s ease;
+}
+.theme-demo p { margin: 8px 0 0; }
+.switch-row { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.switch {
+  appearance: none; width: 52px; height: 28px; border-radius: 999px; margin: 0;
+  background: #c9c4ba; position: relative; cursor: pointer; transition: background .3s ease;
+}
+.switch::before {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+  border-radius: 50%; background: #fff; transition: transform .3s ease;
+}
+.switch:checked { background: #2f5bea; }
+.switch:checked::before { transform: translateX(24px); }
+.theme-demo:has(.switch:checked) { background: #141a22; color: #e9edf2; border-color: #2a3340; 
 }
