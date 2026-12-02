@@ -23,6 +23,25 @@
   outline: 0px solid red;
 }
 
+/* ---------- 15 Dark mode switch ---------- */
+.theme-demo {
+  border-radius: 10px; padding: 14px; background: #fbfaf7; color: #1d232b;
+  border: 1px solid #ddd8cf; transition: background .4s ease, color .4s ease;
+}
+.theme-demo p { margin: 8px 0 0; }
+.switch-row { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.switch {
+  appearance: none; width: 52px; height: 28px; border-radius: 999px; margin: 0;
+  background: #c9c4ba; position: relative; cursor: pointer; transition: background .3s ease;
+}
+.switch::before {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+  border-radius: 50%; background: #fff; transition: transform .3s ease;
+}
+.switch:checked { background: #2f5bea; }
+.switch:checked::before { transform: translateX(24px); }
+.theme-demo:has(.switch:checked) { background: #141a22; color: #e9edf2; border-color: #2a3340; }
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -37,19 +56,16 @@
 }
 
 
-
 h1   { font-size: 1rem; }
 h2   { font-size: 1.5rem; }
 h3   { font-size: 1.25rem; }
 h4   { font-size: 1rem; }
 
 
-
 /* --- Wrapper --- */
 .wrapper {
   width: 80%;
   max-width: 800px;
-  
 }
 
 .wrapper {
@@ -386,7 +402,7 @@ input:user-invalid, textarea:user-invalid {
 
 
 /* MOBILE: 768px and narrower */
-@media (max-width: 768px) {
+@media (max-width: 2000px) {
 
   /* Logo left, hamburger right, and let the nav drop to its own line */
   .site-header {
@@ -442,6 +458,7 @@ form {
   margin: auto;
 }
 
+
 /* ---------- 15 Dark mode switch ---------- */
 .theme-demo {
   border-radius: 10px; padding: 14px; background: #fbfaf7; color: #1d232b;
@@ -460,4 +477,43 @@ form {
 .switch:checked { background: #2f5bea; }
 .switch:checked::before { transform: translateX(24px); }
 .theme-demo:has(.switch:checked) { background: #141a22; color: #e9edf2; border-color: #2a3340; 
+}
+
+
+/* ---------- 5 Star Reiview ---------- */
+
+.stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.stars input {
+    position: middle;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.stars label {
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--line);
+    cursor: pointer;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.stars label:hover, .stars label:hover ~ label, .stars input:checked ~ label {
+    color: rgb(242, 165, 22);
+}
+
+.stars label:hover {
+    transform: scale(1.15);
+}
+
+.stars input:focus-visible + label {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
 }
