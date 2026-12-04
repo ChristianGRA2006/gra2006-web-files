@@ -1,4 +1,3 @@
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">      
@@ -22,7 +21,7 @@
 
     <div class="hero">
   <img class="hero-image" src="images/symbol.png" alt="">
-  <h1 class="hero-title">German Peak Auto</h1>
+  <h1 class="hero-title"><a href="index.html" style="color: inherit; text-decoration: none;">German Peak Auto</a></h1>
   <p class="hero-text">The Best Quality, Looks, and Performance.</p>
 </div>
 
@@ -102,5 +101,21 @@
 <div id="page-bottom"></div>
 
 </div>
-    </body>
-    </html>
+
+<!-- Keeps Home / index links on this template page -->
+<script>
+document.onclick = function (e) {
+  var link = e.target.closest("a");
+  if (!link) return;
+
+  var name = link.textContent.trim();
+  if (name == "Home" || name == "Homepage") {
+    e.preventDefault();
+    window.location.href = "template.html";
+  }
+  if (name == "German Peak Auto") link.href = "index.html";
+};
+</script>
+
+</body>
+</html>

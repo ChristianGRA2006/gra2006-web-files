@@ -1,4 +1,4 @@
-/* DEBUG: see the boxes. Change 1px to 0 to hide them. */
+* DEBUG: see the boxes. Change 1px to 0 to hide them. */
 * {
   outline: 0px solid red;
 }
@@ -121,7 +121,7 @@ border-radius: 6px;}
 }
 
 .logo img {
-  height: 50px;
+  height: 0px;
 }
 
 a.logo {
@@ -135,7 +135,7 @@ a.logo {
 
 .hero-image {
   width: 100%;
-  height: 400px;
+  height: 600px;
   object-fit: cover;
   display: block;
 }
@@ -167,15 +167,11 @@ font-size: 2rem;}
 /* --- Text blocks --- */
 
 .image-inline-left {
-   
   width: 80%;
-
 }
 
 .image-inline-right {
-
   width: 40%;
- 
 }
 
 
@@ -201,7 +197,6 @@ font-size: 2rem;}
   background-color: #eeeeee;
 }
 
-
 /* --- flex --- */
 
 /* FLEX CONTAINER: image + text side by side */
@@ -220,9 +215,6 @@ font-size: 2rem;}
 .flex-text 
 {}
 
-  /* --- grid --- */
-
-
 /* GRID CONTAINER: image + text cards */
 
 .card-grid {
@@ -231,24 +223,59 @@ font-size: 2rem;}
   gap: 1.5em;
 }
 
-
    .card-image {
-  width: 100%;
-  height: 100px;
+  width: 80%;
+  height: auto;
   object-fit: contain;
+  margin: 0;
 }
 
+/* MOBILE: 768px and narrower */
+@media (max-width: 768px) {
+
+  .site-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .site-nav {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .nav-list {
+    flex-direction: column;
+  }
+
+}
+
+/* WIDE: show the page links across the top */
+@media (min-width: 768px) {
+  .hamburger { display: none; }
+  .site-nav { display: block; }
+  .nav-list { display: flex; flex-direction: row; }
+}
 
 .card {
-  padding: 20px;
+  padding: 12px; overflow: hidden;
   background-color: #ffffff;
   border: 1px solid #dddddd;
   border-radius: 6px;
 }
 
 .card-title {
-  margin: 10px;
+  margin: 0px;
   color: red;
+  padding: 0;
+}
+
+.card-text {
+  margin: 8px; 
+  padding: 0;
 }
 
 /* HAMBURGER: hidden on wide screens */
@@ -343,13 +370,11 @@ input:user-invalid, textarea:user-invalid {
 
 
 /* POP-UPS */
-.pop-thumb {
-  display: block;
-  width: 100%;
-  border: none;
-  padding: 0;
-  background: none;
-  cursor: pointer;
+/* Full-width car photo */
+.card-grid .pop-thumb { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+.card-grid .pop-thumb, .card-grid > .card > .card-image {
+  width: calc(100% + 24px);
+  margin: -12px -12px 12px;
 }
 
 .pop-up {
@@ -401,9 +426,7 @@ input:user-invalid, textarea:user-invalid {
 }
 
 
-/* MOBILE: 768px and narrower */
-@media (max-width: 2000px) {
-
+@media (max-width: 767px) {
   /* Logo left, hamburger right, and let the nav drop to its own line */
   .site-header {
     justify-content: space-between;
@@ -424,7 +447,8 @@ input:user-invalid, textarea:user-invalid {
   }
 
   /* Show the nav when the checkbox is checked */
-  #nav-toggle:checked ~ .site-nav {
+  #nav-toggle:checked ~ 
+  .site-nav {
       z-index: 99;
     display: block;
   }
@@ -449,12 +473,14 @@ input:user-invalid, textarea:user-invalid {
   }
   
   .hero-title{
-    font-size: 2rem;}
+    font-size: 2.5rem;}
   }
+
+} /* end of mobile styles */
 
   /* FORM STYLES */
 form {
-  max-width: 500px;
+  max-width: 700px;
   margin: auto;
 }
 
@@ -516,4 +542,101 @@ form {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
     border-radius: 4px;
+}
+
+
+/* ---------- Centering ---------- */
+.hero-title,
+.hero-text {
+  left: 0;
+  right: 0;
+  width: fit-content;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.theme-demo { text-align: center; }
+.switch-row { justify-content: center; }
+
+:has(> .stars) { text-align: center; }
+.stars { justify-content: center; }
+
+/* Center all remaining text on the page */
+body,
+h1, h2, h3, h4, h5, h6, p, legend {
+  text-align: center;
+}
+
+/* Force the hero tagline to the center */
+.hero .hero-text {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: max-content;
+  max-width: 90%;
+  text-align: center !important;
+}
+
+/* Nav rollover, underline and dropdown */
+.site-nav a,
+.site-nav a:hover,
+.site-nav a:focus {
+  text-decoration: none !important;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: #ffffff !important;
+  background-color: #d62000;
+}
+
+.site-nav ul ul,
+.site-nav ul ul li,
+.site-nav ul ul a,
+.site-nav [class*="dropdown"] a {
+  text-align: center !important;
+}
+
+.site-nav ul ul { padding-left: 0; padding-right: 0; list-style: none; }
+.site-nav ul ul a,
+.site-nav [class*="dropdown"] a { display: block; }
+
+/* Red header links and name, white on red when hovered */
+.site-header a.logo,
+.site-header a.logo *,
+.site-nav a {
+  color: #d62000 !important;
+}
+
+.site-header a.logo,
+.site-nav a {
+  border-radius: 8px;
+}
+
+.site-header a.logo:hover,
+.site-header a.logo:hover *,
+.site-header a.logo:focus-visible,
+.site-header a.logo:focus-visible *,
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: #ffffff !important;
+}
+
+.site-header a.logo:hover,
+.site-header a.logo:focus-visible,
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background-color: #d62000;
+}
+
+/* Rounded corners on the open hamburger menu */
+@media (max-width: 767px) {
+  #nav-toggle:checked ~ .site-nav {
+    border-radius: 16px;
+    padding: 8px;
+  }
 }
