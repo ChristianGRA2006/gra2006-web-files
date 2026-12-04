@@ -1,4 +1,4 @@
-* DEBUG: see the boxes. Change 1px to 0 to hide them. */
+/* DEBUG: see the boxes. Change 1px to 0 to hide them. */
 * {
   outline: 0px solid red;
 }
@@ -88,7 +88,7 @@ background-color: rgba(245, 241, 241, 0.5);
 
 .nav-link { font-size: 1.4rem;
   padding: 8px 12px; 
-text-decoration: none
+text-decoration: none;
 border-radius: 6px;}
 
 .nav-list {
@@ -99,10 +99,6 @@ border-radius: 6px;}
   padding: 0;
     padding: 8px 12px;
     flex-wrap: wrap;
-}
-
-{.nav-list li a
-  font-size: 10px;
 }
 
 .nav-link:hover {
@@ -639,4 +635,15 @@ h1, h2, h3, h4, h5, h6, p, legend {
     border-radius: 16px;
     padding: 8px;
   }
+}
+/* ---------- All screen sizes: hero title and text centered below the image ---------- */
+.hero { display: flex; flex-direction: column; align-items: center; width: 100%; height: auto; max-height: none; text-align: center; }
+.hero .hero-image { position: static; display: block; width: 100%; max-width: none; height: 70vh; object-fit: cover; object-position: center; }
+.hero .hero-title, .hero .hero-text { position: static; transform: none; margin: 16px 20px 0; max-width: calc(100% - 40px); }
+.hero .hero-text { width: fit-content; }
+
+@media (max-width: 767px) {
+  .hero .hero-image { height: 45vh; }
+  .hero .hero-title { font-size: 2rem; }
+  .hero .hero-text { font-size: 1.25rem; }
 }
