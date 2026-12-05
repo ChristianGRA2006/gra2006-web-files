@@ -647,3 +647,149 @@ h1, h2, h3, h4, h5, h6, p, legend {
   .hero .hero-title { font-size: 2rem; }
   .hero .hero-text { font-size: 1.25rem; }
 }
+
+/* ---------- Centered header links (wide screens) ---------- */
+@media (min-width: 768px) {
+  .site-header { flex-direction: column; justify-content: center; gap: 12px; height: auto; min-height: 170px; padding-left: 20px; padding-right: 20px; }
+  .site-nav .nav-list { justify-content: center; padding-left: 0; padding-right: 0; }
+}
+
+/* ---------- Centered cards: 2 x 2 grid ---------- */
+.card-grid {
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  justify-content: center;
+}
+
+/* ---------- Phones: one centered column, centered menu ---------- */
+@media (max-width: 767px) {
+  .card-grid { grid-template-columns: minmax(0, 320px); }
+  .site-nav .nav-list { align-items: center; padding-left: 0; padding-right: 0; }
+}
+
+/* ---------- Bigger, bold site name in the header ---------- */
+.site-header a.logo,
+.site-header a.logo * { font-size: 2.5rem; font-weight: 700; line-height: 1.2; }
+
+@media (max-width: 767px) {
+  .site-header a.logo,
+  .site-header a.logo * { font-size: 1.75rem; }
+}
+
+/* ---------- Open hamburger menu: white links on black, red on hover ---------- */
+@media (max-width: 767px) {
+  #nav-toggle:checked ~ .site-nav { background-color: #000000; }
+  #nav-toggle:checked ~ .site-nav a { color: #ffffff !important; }
+  #nav-toggle:checked ~ .site-nav a:hover,
+  #nav-toggle:checked ~ .site-nav a:focus-visible,
+  #nav-toggle:checked ~ .site-nav a:active {
+    color: #ffffff !important;
+    background-color: #d62000;
+  }
+}
+
+/* ---------- Rounded heading boxes under the top image (same as the open menu) ---------- */
+.hero .hero-title,
+.hero .hero-text { border-radius: 16px; }
+
+/* ---------- Darker boxes behind the title and tagline ---------- */
+.hero .hero-title,
+.hero .hero-text { background-color: rgba(0, 0, 0, 0.6); }
+
+/* ---------- Black box behind the header: site name, links and hamburger ---------- */
+.site-header { background-color: #000000; border-radius: 16px; margin-bottom: 12px; }
+.site-header a.logo,
+.site-header a.logo *,
+.site-header .site-nav a { color: #ffffff !important; }
+.site-header a.logo:hover,
+.site-header a.logo:focus-visible,
+.site-header .site-nav a:hover,
+.site-header .site-nav a:focus-visible { background-color: #d62000; }
+.site-header .hamburger span { background-color: #ffffff; }
+
+/* Let the black box grow to hold the open hamburger menu on phones */
+@media (max-width: 767px) {
+  .site-header { height: auto; min-height: 110px; }
+}
+
+/* ---------- Softer charcoal header box and menu; red on hover ---------- */
+.site-header { background-color: #3a3a3a; }
+@media (max-width: 767px) {
+  #nav-toggle:checked ~ .site-nav { background-color: #3a3a3a; }
+}
+
+/* ---------- Square header, flush with the photo edges ---------- */
+.site-header { border-radius: 0; width: 100%; max-width: none; margin: 0; }
+
+/* ---------- Site name: red, white on hover ---------- */
+.site-header a.logo,
+.site-header a.logo * { color: #d62000 !important; }
+.site-header a.logo:hover,
+.site-header a.logo:hover *,
+.site-header a.logo:focus-visible,
+.site-header a.logo:focus-visible * { color: #ffffff !important; }
+
+/* ---------- Lighter red for the site name ---------- */
+.site-header a.logo,
+.site-header a.logo * { color: #ff5a45 !important; }
+.site-header a.logo:hover,
+.site-header a.logo:hover *,
+.site-header a.logo:focus-visible,
+.site-header a.logo:focus-visible * { color: #ffffff !important; }
+
+/* ---------- Site name: same red as the hover, thin white outline ---------- */
+.site-header a.logo,
+.site-header a.logo * {
+  color: #d62000 !important;
+  text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff,
+               0 -1px 0 #fff, 0 1px 0 #fff, -1px 0 0 #fff, 1px 0 0 #fff;
+}
+.site-header a.logo:hover,
+.site-header a.logo:hover *,
+.site-header a.logo:focus-visible,
+.site-header a.logo:focus-visible * { color: #ffffff !important; }
+
+/* ---------- Space out the letters in the site name ---------- */
+.site-header a.logo,
+.site-header a.logo * { letter-spacing: 0.1em; }
+
+@media (max-width: 767px) {
+  .site-header a.logo,
+  .site-header a.logo * { font-size: 1.4rem; letter-spacing: 0.08em; }
+}
+
+/* ---------- Thinner white outline on the site name ---------- */
+.site-header a.logo,
+.site-header a.logo * {
+  text-shadow: -0.5px -0.5px 0 #fff, 0.5px -0.5px 0 #fff,
+               -0.5px 0.5px 0 #fff, 0.5px 0.5px 0 #fff;
+}
+
+/* ---------- No outline on the site name ---------- */
+.site-header a.logo,
+.site-header a.logo * { text-shadow: none; }
+
+/* ---------- Letters a little closer together ---------- */
+.site-header a.logo,
+.site-header a.logo * { letter-spacing: 0.04em; }
+
+/* ---------- Site name: permanent white rounded box, red on hover ---------- */
+.site-header a.logo {
+  display: inline-block; padding: 6px 16px; border-radius: 8px;
+  background-color: #ffffff; transition: background-color 0.2s ease;
+}
+.site-header a.logo,
+.site-header a.logo * { color: #d62000 !important; }
+.site-header a.logo:hover,
+.site-header a.logo:focus-visible { background-color: #d62000; }
+.site-header a.logo:hover *,
+.site-header a.logo:focus-visible * { background-color: transparent; }
+.site-header a.logo:hover,
+.site-header a.logo:hover *,
+.site-header a.logo:focus-visible,
+.site-header a.logo:focus-visible * { color: #ffffff !important; }
+
+@media (max-width: 767px) {
+  .site-header a.logo { padding: 4px 10px; }
+  .site-header a.logo,
+  .site-header a.logo * { font-size: 1.3rem; }
+}
