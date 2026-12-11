@@ -40,7 +40,7 @@
 }
 .switch:checked { background: #2f5bea; }
 .switch:checked::before { transform: translateX(24px); }
-.theme-demo:has(.switch:checked) { background: #141a22; color: #e9edf2; border-color: #2a3340; }
+.theme-demo:has(.switch:checked) { background: #0d1117; color: #f5f7fa; border-color: #3b4758; }
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -498,7 +498,7 @@ form {
 }
 .switch:checked { background: #2f5bea; }
 .switch:checked::before { transform: translateX(24px); }
-.theme-demo:has(.switch:checked) { background: #141a22; color: #e9edf2; border-color: #2a3340; 
+.theme-demo:has(.switch:checked) { background: #0d1117; color: #f5f7fa; border-color: #3b4758;
 }
 
 
@@ -793,3 +793,84 @@ h1, h2, h3, h4, h5, h6, p, legend {
   .site-header a.logo,
   .site-header a.logo * { font-size: 1.3rem; }
 }
+
+/* ============================================================
+   DARK MODE: high-contrast text and boxes
+   Everything below only applies when the Dark mode switch is on.
+   Palette:  page #0d1117 | boxes #1c2430 | box border #5a6b80
+             text #f5f7fa | links #8fc3ff | red accent #ff7b6b
+   ============================================================ */
+
+/* Page background behind everything */
+body:has(.switch:checked) { background-color: #0d1117; }
+
+/* Cards (switch card, star card, car cards) */
+.theme-demo:has(.switch:checked) .card {
+  background-color: #1c2430;
+  border-color: #5a6b80;
+  color: #f5f7fa;
+}
+.theme-demo:has(.switch:checked) .card-title { color: #ff7b6b; }
+.theme-demo:has(.switch:checked) .card-text  { color: #f5f7fa; }
+
+/* Image + text boxes (About page) */
+.theme-demo:has(.switch:checked) .flex-row {
+  background-color: #1c2430;
+  border-color: #ff5a45;
+  color: #f5f7fa;
+}
+
+/* Pop-up text box */
+.theme-demo:has(.switch:checked) .pop-info {
+  background-color: #1c2430;
+  color: #f5f7fa;
+  border: 2px solid #5a6b80;
+}
+.theme-demo:has(.switch:checked) .pop-button {
+  background-color: #ffb4a6;
+  color: #111111;
+  border-color: #ffb4a6;
+}
+.theme-demo:has(.switch:checked) .pop-button:hover {
+  background-color: #3fbf5f;
+  color: #08130b;
+}
+
+/* Contact form */
+.theme-demo:has(.switch:checked) form {
+  background-color: #1c2430;
+  color: #f5f7fa;
+  border: 1px solid #5a6b80;
+}
+.theme-demo:has(.switch:checked) input[type="text"],
+.theme-demo:has(.switch:checked) input[type="email"],
+.theme-demo:has(.switch:checked) input[type="tel"],
+.theme-demo:has(.switch:checked) textarea {
+  background-color: #0d1117;
+  color: #f5f7fa;
+  border: 1px solid #9aa8ba;
+  padding: 4px 12px;
+}
+.theme-demo:has(.switch:checked) input::placeholder,
+.theme-demo:has(.switch:checked) textarea::placeholder { color: #aab6c5; }
+.theme-demo:has(.switch:checked) input:user-invalid,
+.theme-demo:has(.switch:checked) textarea:user-invalid { border: 2px dashed #ff7b6b; }
+
+/* Footer */
+.theme-demo:has(.switch:checked) .site-footer {
+  background-color: #1c2430;
+  color: #f5f7fa;
+}
+
+/* Links in the page and footer (header links keep their own colors) */
+.theme-demo:has(.switch:checked) main a,
+.theme-demo:has(.switch:checked) .site-footer a { color: #8fc3ff; }
+
+/* The switch itself: brighter blue so it stands out on a dark box */
+.theme-demo:has(.switch:checked) .switch:checked { background: #6a9bff; }
+
+/* Stars: dim when empty, bright gold when picked */
+.theme-demo:has(.switch:checked) .stars label { color: #8b97a6; }
+.theme-demo:has(.switch:checked) .stars label:hover,
+.theme-demo:has(.switch:checked) .stars label:hover ~ label,
+.theme-demo:has(.switch:checked) .stars input:checked ~ label { color: #ffc933; }
