@@ -91,11 +91,11 @@ document.addEventListener("DOMContentLoaded", function () {
   <p>
  Owning a German car can have several benefits, including access to a wide range of models, strong resale value on certain vehicles, and a large selection of replacement parts and service options. Many German brands also offer different models for everyday driving, long road trips, and sporty driving. There is also a wide variety of customization options, making it easier for owners to find a car that fits their personal style. </p>
 
- <button class="pop-button" popovertarget="pop-benefits-info">More about this piece</button>
+ <button class="pop-button" popovertarget="pop-benefits-info">Fun Fact</button>
 
  <div id="pop-benefits-info" class="pop-info" popover>
-  <h3>About this piece</h3>
-  <p>Write a few sentences here.</p>
+  <h3>Fun Fact</h3>
+  <p>During the 20th century, Mercedes-Benz stood out for its ownership benefits, offering customers warranty coverage, corrosion protection, and support services that helped protect their investment and provide peace of mind.</p>
   <button class="pop-close" popovertarget="pop-benefits-info" popovertargetaction="hide">Close</button>
 </div>
 
@@ -158,6 +158,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </main>
 
 <!-- PAGE BOTTOM: filled in from includes/footer.html -->
+<!-- Glide to top button -->
+<div style="text-align: center; padding: 24px 0;">
+  <button type="button" class="pop-button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8593; Glide to Top</button>
+</div>
+
 <div id="page-bottom"></div>
 
     </body>

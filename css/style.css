@@ -874,3 +874,205 @@ body:has(.switch:checked) { background-color: #0d1117; }
 .theme-demo:has(.switch:checked) .stars label:hover,
 .theme-demo:has(.switch:checked) .stars label:hover ~ label,
 .theme-demo:has(.switch:checked) .stars input:checked ~ label { color: #ffc933; }
+
+/* ============================================================
+   FANCY FUN FACT: button and bubble
+   ============================================================ */
+
+/* The Fun Fact button */
+body .theme-demo .pop-button.pop-button[popovertarget="pop-benefits-info"] {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 30px;
+  font: 700 1rem Arvo, serif;
+  color: #ffffff;
+  border: 2px solid #ffd36b;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #d62000, #ff6a3d, #8f1400, #d62000);
+  background-size: 300% 100%;
+  box-shadow: 0 6px 16px rgba(214, 32, 0, 0.35);
+  transition: translate 0.25s ease, scale 0.25s ease, box-shadow 0.25s ease;
+}
+body .theme-demo .pop-button.pop-button[popovertarget="pop-benefits-info"]::before,
+body .theme-demo .pop-button.pop-button[popovertarget="pop-benefits-info"]::after { content: " \2726 "; color: #ffd36b; }
+
+/* Hovering: the button lifts, glows and its colors flow */
+body .theme-demo .pop-button.pop-button[popovertarget="pop-benefits-info"]:hover,
+body .theme-demo .pop-button.pop-button[popovertarget="pop-benefits-info"]:focus-visible {
+  color: #ffffff;
+  translate: 0 -4px;
+  scale: 1.06;
+  box-shadow: 0 0 0 5px rgba(255, 211, 107, 0.35), 0 12px 26px rgba(214, 32, 0, 0.5);
+  animation: fact-flow 1.6s linear infinite;
+}
+
+/* The bubble */
+#pop-benefits-info {
+  max-width: 560px;
+  padding: 36px 32px;
+  border: 4px solid transparent;
+  border-radius: 28px;
+  color: #222222;
+  background:
+    linear-gradient(#fffdf8, #fffdf8) padding-box,
+    linear-gradient(135deg, #d62000, #ffd36b, #d62000) border-box;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  transition: scale 0.3s ease, box-shadow 0.3s ease;
+}
+#pop-benefits-info:popover-open { animation: fact-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+#pop-benefits-info h3 { margin: 0 0 10px; font-size: 1.6rem; color: #d62000; }
+#pop-benefits-info h3::before {
+  content: "\1F4A1"; display: block; font-size: 2.4rem;
+}
+#pop-benefits-info p { margin: 0 0 22px; font-size: 1.05rem; line-height: 1.7; }
+
+/* Hovering over the bubble: it grows a little, glows and the bulb wiggles */
+#pop-benefits-info:hover { scale: 1.03; box-shadow: 0 0 40px rgba(255, 211, 107, 0.75), 0 24px 70px rgba(0, 0, 0, 0.5); }
+#pop-benefits-info:hover h3::before { animation: fact-wiggle 0.7s ease-in-out infinite; }
+
+#pop-benefits-info .pop-close {
+  font: inherit; font-weight: 700; padding: 8px 28px; cursor: pointer;
+  color: #ffffff; background: #d62000; border: 0; border-radius: 999px;
+  transition: translate 0.2s ease, background 0.2s ease;
+}
+#pop-benefits-info .pop-close:hover { translate: 0 -2px; background: #8f1400; }
+
+/* Dark mode bubble */
+.theme-demo:has(.switch:checked) #pop-benefits-info {
+  color: #f5f7fa;
+  border: 4px solid transparent;
+  background:
+    linear-gradient(#1c2430, #1c2430) padding-box,
+    linear-gradient(135deg, #ff5a45, #ffd36b, #ff5a45) border-box;
+}
+.theme-demo:has(.switch:checked) #pop-benefits-info h3 { color: #ff7b6b; }
+
+@keyframes fact-flow   { to { background-position: 300% 0; } }
+@keyframes fact-pop    { from { opacity: 0; transform: scale(0.6) translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes fact-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -15deg; } 75% { rotate: 15deg; } }
+
+/* Keep things still for visitors who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+  body .theme-demo .pop-button.pop-button[popovertarget="pop-benefits-info"],
+  #pop-benefits-info, #pop-benefits-info:popover-open, #pop-benefits-info h3::before,
+  #pop-benefits-info:hover h3::before { animation: none !important; transition: none; }
+}
+
+/* ---------- Dark mode: only the switch itself is clickable ---------- */
+.switch-row label { pointer-events: none; }
+
+
+/* ============================================================
+   SITE-WIDE HOVER ANIMATIONS
+   (the Fun Fact and the 5 star review keep their own styles)
+   ============================================================ */
+
+/* Header: links and site name lift and glow */
+.site-header .nav-link,
+.site-header a.logo {
+  display: inline-block;
+  transition: translate 0.25s ease, scale 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.site-header .nav-link:hover,
+.site-header .nav-link:focus-visible { translate: 0 -4px; box-shadow: 0 8px 18px rgba(214, 32, 0, 0.55); }
+.site-header a.logo:hover,
+.site-header a.logo:focus-visible { scale: 1.06; box-shadow: 0 0 22px rgba(255, 90, 69, 0.8); }
+.hamburger { transition: scale 0.2s ease; }
+.hamburger:hover { scale: 1.15; }
+
+/* Car cards: rise up, red glow, photo zooms */
+.card-grid .card { transition: translate 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.card-grid .card:hover,
+.card-grid .card:focus-within {
+  translate: 0 -8px;
+  border-color: #d62000;
+  box-shadow: 0 16px 32px rgba(214, 32, 0, 0.3);
+}
+.card-grid .card-image { transition: scale 0.4s ease, filter 0.4s ease; }
+.card-grid .card:hover .card-image { scale: 1.05; filter: brightness(1.08); }
+.theme-demo:has(.switch:checked) .card-grid .card:hover,
+.theme-demo:has(.switch:checked) .card-grid .card:focus-within {
+  border-color: #ff7b6b;
+  box-shadow: 0 0 26px rgba(255, 123, 107, 0.45);
+}
+
+/* Big photo pop-up zooms in when opened */
+.pop-up:popover-open { animation: photo-in 0.35s ease; }
+@keyframes photo-in { from { opacity: 0; scale: 0.7; } to { opacity: 1; scale: 1; } }
+
+/* About page boxes */
+.flex-row { transition: translate 0.3s ease, box-shadow 0.3s ease; }
+.flex-row:hover { translate: 0 -5px; box-shadow: 0 14px 30px rgba(214, 32, 0, 0.3); }
+
+/* Dark mode switch */
+.switch:hover, .switch:focus-visible { box-shadow: 0 0 0 5px rgba(106, 155, 255, 0.45); }
+
+/* Glide to Top button */
+.pop-button:not([popovertarget]):not(#clear-rating) {
+  font-weight: 700;
+  transition: translate 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+body .theme-demo .pop-button:not([popovertarget]):not(#clear-rating):hover,
+body .theme-demo .pop-button:not([popovertarget]):not(#clear-rating):focus-visible {
+  color: #ffffff;
+  background-color: #c81e00;
+  border-color: #c81e00;
+  translate: 0 -4px;
+  box-shadow: 0 10px 22px rgba(214, 32, 0, 0.45);
+  animation: bob 0.8s ease-in-out infinite;
+}
+@keyframes bob { 50% { translate: 0 -9px; } }
+
+/* Contact form: boxes glow when used */
+#contact-form input, #contact-form textarea { transition: scale 0.2s ease, box-shadow 0.2s ease; }
+#contact-form input:hover, #contact-form textarea:hover { box-shadow: 0 0 0 3px rgba(214, 32, 0, 0.25); }
+#contact-form input:focus, #contact-form textarea:focus { scale: 1.02; box-shadow: 0 0 0 4px rgba(214, 32, 0, 0.45); }
+.theme-demo:has(.switch:checked) #contact-form input:hover,
+.theme-demo:has(.switch:checked) #contact-form textarea:hover,
+.theme-demo:has(.switch:checked) #contact-form input:focus,
+.theme-demo:has(.switch:checked) #contact-form textarea:focus { box-shadow: 0 0 0 4px rgba(143, 195, 255, 0.6); }
+
+/* Send Message button: darker colors so the white text is easy to read */
+#contact-form button {
+  height: auto; padding: 10px 28px; font: 700 1rem Arvo, serif; border: 0; cursor: pointer;
+  color: #ffffff; background-color: #c81e00;
+  transition: translate 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+#contact-form button:hover, #contact-form button:focus-visible {
+  height: auto; background-color: #0f7a2a; translate: 0 -3px;
+  box-shadow: 0 10px 20px rgba(15, 122, 42, 0.45);
+}
+
+/* Footer links */
+.site-footer a { display: inline-block; transition: translate 0.2s ease; }
+.site-footer a:hover, .site-footer a:focus-visible { translate: 0 -3px; text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nav-link, .site-header a.logo, .hamburger, .card-grid .card, .card-grid .card-image,
+  .pop-up:popover-open, .flex-row, .pop-button, #contact-form input, #contact-form textarea,
+  #contact-form button, .site-footer a { transition: none !important; animation: none !important; }
+}
+
+#contact-form button { margin: 20px auto 0; }
+
+/* ---------- Title and subheading closer together ---------- */
+.hero h1.hero-title { margin-bottom: 0; }
+.hero .hero-title + .hero-text { margin-top: 6px; }
+
+/* ---------- Fancy boxes: rounded corners and a thin stroke ---------- */
+.theme-demo .card,
+.theme-demo .flex-row,
+.theme-demo #contact-form {
+  border: 1.5px solid #9e2a18;
+  border-radius: 20px;
+  box-shadow: 0 0 0 4px rgba(214, 32, 0, 0.1), 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+.theme-demo .flex-row:hover {
+  box-shadow: 0 0 0 4px rgba(214, 32, 0, 0.2), 0 16px 32px rgba(214, 32, 0, 0.28);
+}
+.theme-demo:has(.switch:checked) .card,
+.theme-demo:has(.switch:checked) .flex-row,
+.theme-demo:has(.switch:checked) #contact-form {
+  border-color: #ffb4a6;
+  box-shadow: 0 0 0 4px rgba(255, 180, 166, 0.14), 0 10px 26px rgba(0, 0, 0, 0.5);
+}

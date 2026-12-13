@@ -3,20 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>christian zaprianov german peak auto</title>
+  <title>Christian Zaprianov German Peak Auto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Slabo+27px&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/include.js" defer></script>
+  <script>
+/* Dark mode switch: same spot on every page (top, above the big photo) */
+document.addEventListener("DOMContentLoaded", function () {
+
+  // 1. Make sure everything sits inside .theme-demo, as on index.html.
+  if (!document.querySelector(".theme-demo")) {
+    var shell = document.createElement("div");
+    shell.className = "theme-demo";
+    Array.prototype.slice.call(document.body.childNodes).forEach(function (node) {
+      if (node.nodeName !== "SCRIPT") shell.appendChild(node);
+    });
+    document.body.insertBefore(shell, document.body.firstChild);
+  }
+
+  // 2. Use the switch card that's already on the page (index.html),
+  //    or build one (every other page).
+  var box = document.getElementById("dark-switch");
+  var card;
+  if (box) {
+    card = box.closest(".card") || box.closest(".switch-row");
+  } else {
+    card = document.createElement("article");
+    card.className = "card";
+    card.id = "effect-11";
+    card.innerHTML =
+      '<div class="stage"><div class="switch-row">' +
+      '<input type="checkbox" class="switch" id="dark-switch">' +
+      '<label for="dark-switch">Dark mode</label>' +
+      "</div></div>";
+    box = card.querySelector("#dark-switch");
+  }
+
+  // 3. A centered bar for it, so it never overlaps anything.
+  var bar = document.createElement("div");
+  bar.style.cssText = "width:80%;max-width:800px;margin:12px auto;";
+  bar.appendChild(card);
+
+  // 4. Same spot on every page: just above the hero photo
+  //    (and so just under the header).
+  var hero = document.querySelector(".hero");
+  var main = document.querySelector("main");
+  var shellEl = document.querySelector(".theme-demo");
+  if (hero && hero.parentNode) {
+    hero.parentNode.insertBefore(bar, hero);
+  } else if (main) {
+    main.insertBefore(bar, main.firstChild);
+  } else {
+    shellEl.insertBefore(bar, shellEl.firstChild);
+  }
+
+  // 5. Remember the choice so dark mode stays on from page to page.
+  try {
+    if (localStorage.getItem("gpa-dark") === "1") box.checked = true;
+  } catch (e) {}
+  box.addEventListener("change", function () {
+    try { localStorage.setItem("gpa-dark", box.checked ? "1" : "0"); } catch (e) {}
+  });
+});
+</script>
 </head>
 <body>
-  <h1>Hello world!</h1>
-  <p>This site was published by me, Christian Zaprianov.</p>
+
+  <!-- PAGE TOP: filled in from includes/header.html -->
+  <div id="page-top"></div>
+
+  <main class="page-main">
+
+    <div class="hero">
+      <img class="hero-image" src="images/symbol.png" alt="">
+      <h1 class="hero-title">German Peak Auto</h1>
+      <p class="hero-text">This site was published by me, Christian Zaprianov.</p>
+    </div>
+
+    <div class="wrapper">
 
 <h2>Struggling With Finding The Right Car?</h2>
     <section class="flex-row">
-  <img class="flex-media" src="images/germany.png" alt="German car">
+  <button type="button" class="flex-media" popovertarget="germany-photo" aria-label="Make the photo bigger" style="padding: 0; border: 0; background: none; cursor: pointer;">
+    <img src="images/germany.png" alt="German car" style="display: block; width: 100%;">
+  </button>
+  <div id="germany-photo" class="pop-up" popover>
+    <img src="images/germany.png" alt="German car">
+  </div>
   <div class="flex-text">
     <h2 class="section-title">German Engineering</h2>
     <p> In this website, I am going to explain a lot of reasons why owning a German car is one of the best things you can do in the automobile industry.</p>
   </div>
 </section>
+
+    </div>
+
+  </main>
+
+<!-- Glide to top button -->
+<div style="text-align: center; padding: 24px 0;">
+  <button type="button" class="pop-button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8593; Glide to Top</button>
+</div>
+
+  <!-- PAGE BOTTOM: filled in from includes/footer.html -->
+  <div id="page-bottom"></div>
+
 </body>
 </html>

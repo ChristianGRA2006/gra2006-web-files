@@ -72,7 +72,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <body>
 
-  <h1>About The Creator</h1>
 
   <!-- PAGE TOP: filled in from includes/header.html -->
    
@@ -89,7 +88,12 @@ document.addEventListener("DOMContentLoaded", function () {
   <div class="wrapper">
 
     <section class="flex-row">
-  <img class="flex-media" src="images/Me.PNG" alt="Poster for the spring concert series">
+  <button type="button" class="flex-media" popovertarget="me-photo" aria-label="Make the photo bigger" style="flex-shrink: 0; padding: 0; border: 0; background: none; cursor: pointer;">
+    <img src="images/Me.PNG" alt="Christian Zaprianov" style="display: block; width: 100%;">
+  </button>
+  <div id="me-photo" class="pop-up" popover>
+    <img src="images/Me.PNG" alt="Christian Zaprianov">
+  </div>
   <div class="flex-text">
     <h2 class="section-title">Who I am</h2>
     <p>My name is Christian Zaprianov, at the age of 16 I discovered how amazing 
@@ -103,7 +107,12 @@ document.addEventListener("DOMContentLoaded", function () {
 </section>
 
 <section class="flex-row">
-  <img class="flex-media" src="images/why.png" alt="Poster for the spring concert series">
+  <button type="button" class="flex-media" popovertarget="why-photo" aria-label="Make the photo bigger" style="flex-shrink: 0; padding: 0; border: 0; background: none; cursor: pointer;">
+    <img src="images/why.png" alt="German car" style="display: block; width: 100%;">
+  </button>
+  <div id="why-photo" class="pop-up" popover>
+    <img src="images/why.png" alt="German car">
+  </div>
   <div class="flex-text">
     <p>German cars are my favorite in the vehicle industry
       because they have a large variety to choose from, have multiple 
@@ -118,6 +127,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </main>
 
 <!-- PAGE BOTTOM: filled in from includes/footer.html -->
+<!-- Glide to top button -->
+<div style="text-align: center; padding: 24px 0;">
+  <button type="button" class="pop-button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8593; Glide to Top</button>
+</div>
+
 <div id="page-bottom"></div>
 
     </body>

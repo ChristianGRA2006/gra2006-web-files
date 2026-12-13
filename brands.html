@@ -89,11 +89,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   <p>
 German car brands like Mercedes-Benz, BMW, Audi, and Porsche are known around the world for their quality, performance, and luxury. Each brand has its own style, from Mercedes' comfort and elegance to BMW's sporty feel, Audi's modern technology, and Porsche's high-performance sports cars.
- <button class="pop-button" popovertarget="pop-benefits-info">More about this piece</button>
+ <button class="pop-button" popovertarget="pop-benefits-info">Fun Fact</button>
 
 <div id="pop-benefits-info" class="pop-info" popover>
-  <h3>About this piece</h3>
-  <p>Write a few sentences here.</p>
+  <h3>Fun Fact</h3>
+  <p>During the 20th century, Mercedes-Benz stood out for its ownership benefits, offering customers warranty coverage, corrosion protection, and support services that helped protect their investment and provide peace of mind.</p>
   <button class="pop-close" popovertarget="pop-benefits-info" popovertargetaction="hide">Close</button>
 </div>
 
@@ -156,6 +156,11 @@ German car brands like Mercedes-Benz, BMW, Audi, and Porsche are known around th
 </main>
 
 <!-- PAGE BOTTOM: filled in from includes/footer.html -->
+<!-- Glide to top button -->
+<div style="text-align: center; padding: 24px 0;">
+  <button type="button" class="pop-button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8593; Glide to Top</button>
+</div>
+
 <div id="page-bottom"></div>
 
     </body>

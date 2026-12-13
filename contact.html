@@ -109,7 +109,12 @@ document.addEventListener("DOMContentLoaded", function () {
   </main>
 
   <!-- PAGE BOTTOM: filled in from includes/footer.html -->
-  <div id="page-bottom"></div>
+  <!-- Glide to top button -->
+<div style="text-align: center; padding: 24px 0;">
+  <button type="button" class="pop-button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8593; Glide to Top</button>
+</div>
+
+<div id="page-bottom"></div>
 
 </body>
 </html>

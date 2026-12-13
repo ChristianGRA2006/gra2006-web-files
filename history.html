@@ -93,11 +93,11 @@ document.addEventListener("DOMContentLoaded", function () {
   <p>
  German cars have a long history that goes back to 1886, when Karl Benz created one of the first automobiles. Over the years, Germany became known for making cars with great engineering, performance, and quality. Brands like Mercedes-Benz, BMW, Audi, and Porsche helped build that reputation and continue to be popular around the world today.
 
-  <button class="pop-button" popovertarget="pop-benefits-info">More about this piece</button>
+  <button class="pop-button" popovertarget="pop-benefits-info">Fun Fact</button>
 
 <div id="pop-benefits-info" class="pop-info" popover>
-  <h3>About this piece</h3>
-  <p>Write a few sentences here.</p>
+  <h3>Fun Fact</h3>
+  <p>The most famous known/bought car in the 20th century was Mercedes-Benz.</p>
   <button class="pop-close" popovertarget="pop-benefits-info" popovertargetaction="hide">Close</button>
 </div>
 
@@ -158,6 +158,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </main>
 
 <!-- PAGE BOTTOM: filled in from includes/footer.html -->
+<!-- Glide to top button -->
+<div style="text-align: center; padding: 24px 0;">
+  <button type="button" class="pop-button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8593; Glide to Top</button>
+</div>
+
 <div id="page-bottom"></div>
 
     </body>
