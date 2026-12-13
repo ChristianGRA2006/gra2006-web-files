@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700;900&display=swap');
 /* DEBUG: see the boxes. Change 1px to 0 to hide them. */
 * {
   outline: 0px solid red;
@@ -1075,4 +1078,649 @@ body .theme-demo .pop-button:not([popovertarget]):not(#clear-rating):focus-visib
 .theme-demo:has(.switch:checked) #contact-form {
   border-color: #ffb4a6;
   box-shadow: 0 0 0 4px rgba(255, 180, 166, 0.14), 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+/* ---------- Photos fit their boxes edge to edge ---------- */
+
+/* The 4 car cards: full width, whole picture shown */
+.card-grid .pop-thumb { overflow: hidden; }
+.card-grid .card .pop-thumb .card-image { display: block; width: 100%; height: auto; margin: 0; }
+
+/* About page photo boxes: photo fills its whole side of the box */
+.flex-row:has(> button.flex-media) { padding: 0; gap: 0; overflow: hidden; align-items: stretch; }
+.flex-row > button.flex-media { align-self: center; }
+.flex-row > button.flex-media > img { height: auto; }
+.flex-row > button.flex-media:focus-visible { outline: 3px solid #ff5a45; outline-offset: -5px; }
+.flex-row:has(> button.flex-media) > .flex-text { flex: 1; align-self: center; padding: 24px; }
+
+@media (max-width: 767px) {
+  .flex-row > button.flex-media { align-self: stretch; }
+}
+
+/* ---------- Car cards: whole photo shown, filled to both sides ---------- */
+.card-grid .card .card-image { aspect-ratio: auto; object-fit: contain; height: auto; }
+.card-grid .card:hover .card-image { scale: 1; }
+
+/* ---------- Gradient page background ---------- */
+.theme-demo {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff8ee 0%, #ffe4da 35%, #f4ebf6 68%, #e2ecfa 100%);
+}
+.theme-demo:has(.switch:checked) {
+  background: linear-gradient(135deg, #0d1117 0%, #241216 35%, #0f1320 68%, #0e1c30 100%);
+}
+
+/* ---------- Fancy dark mode switch and the box behind it ---------- */
+.theme-demo #effect-11 {
+  max-width: 340px; margin: 0 auto; padding: 14px 24px; border-radius: 999px;
+  border: 2px solid #e6c36a;
+  background: linear-gradient(120deg, #15151a, #34343f 50%, #15151a);
+  box-shadow: 0 0 0 4px rgba(230, 195, 106, 0.22), 0 10px 24px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.3s ease, translate 0.3s ease;
+}
+.theme-demo #effect-11:hover { translate: 0 -3px; box-shadow: 0 0 0 4px rgba(230, 195, 106, 0.45), 0 16px 30px rgba(0, 0, 0, 0.35); }
+.theme-demo #effect-11 .switch-row { gap: 16px; }
+.theme-demo #effect-11 label {
+  margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 1.1rem;
+  letter-spacing: 0.1em; color: #f3d483;
+}
+
+/* The switch: a sun that turns into a moon */
+.theme-demo #effect-11 .switch {
+  width: 68px; height: 34px; border: 2px solid #e6c36a;
+  background: linear-gradient(120deg, #ffb347, #ff6a3d);
+}
+.theme-demo #effect-11 .switch::before {
+  content: "\2600\FE0E"; top: 2px; left: 2px; width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1; color: #b85c00; background: #fffdf5;
+  transition: translate 0.35s ease, rotate 0.35s ease;
+}
+.theme-demo #effect-11 .switch:checked { background: linear-gradient(120deg, #1d2d52, #5b4b9a); }
+.theme-demo #effect-11 .switch:checked::before {
+  content: "\263E\FE0E"; color: #2a2f6b; transform: none; translate: 34px 0; rotate: -360deg;
+}
+
+/* In dark mode the box turns deep wine red */
+.theme-demo:has(.switch:checked) #effect-11 {
+  border-color: #e6c36a;
+  background: linear-gradient(120deg, #2a0a10, #5a1520 50%, #2a0a10);
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-demo #effect-11, .theme-demo #effect-11 .switch::before { transition: none; }
+}
+
+/* ============================================================
+   FANCY BLACK HEADER: fills the whole top of every page
+   ============================================================ */
+
+/* Remove the thin frame and stretch the header to the top and both sides */
+.theme-demo { border: 0; border-radius: 0; }
+.theme-demo .site-header {
+  width: auto;
+  max-width: none;
+  margin: -14px -14px 14px;
+  padding: 26px 20px 28px;
+  border-radius: 0;
+  border-bottom: 2px solid #d4af37;
+  background:
+    linear-gradient(90deg, #000000 33.3%, #c8102e 33.3% 66.6%, #e6b422 66.6%) bottom / 100% 5px no-repeat,
+    radial-gradient(ellipse at 50% 0%, #2a2118 0%, #0b0b0d 55%, #000000 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* Site name: engraved lettering on an ivory plate with a gold frame */
+.site-header a.logo {
+  padding: 8px 26px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf6, #f1e6c8);
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 0 4px #000000, 0 0 0 5px #8a6d1d, 0 8px 22px rgba(212, 175, 55, 0.3);
+}
+.site-header a.logo,
+.site-header a.logo * {
+  font-family: "Cinzel Decorative", Cinzel, "Times New Roman", serif;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.site-header a.logo:hover,
+.site-header a.logo:focus-visible { background: #d62000; }
+
+/* Page links: gold-edged capsules */
+.site-header .nav-list { gap: 14px; }
+.site-header .nav-link {
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+.site-header .site-nav a { color: #f6e7b4 !important; }
+.site-header .site-nav a:hover,
+.site-header .site-nav a:focus-visible {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #d62000, #7a1000);
+  border-color: #ffd36b;
+}
+
+/* Phones: black menu, slightly smaller text */
+@media (max-width: 767px) {
+  .theme-demo .site-header { padding: 18px 20px 22px; }
+  .site-header a.logo { padding: 6px 14px; }
+  .site-header a.logo,
+  .site-header a.logo * { font-size: 1.15rem; }
+  .site-header .hamburger span { background-color: #f6e7b4; }
+  #nav-toggle:checked ~ .site-nav { background-color: #000000; border: 1px solid #d4af37; }
+  .site-header .nav-link { font-size: 0.95rem; }
+}
+
+/* ---------- Small screens: site name centered, hamburger stays on the right ---------- */
+@media (max-width: 767px) {
+  .theme-demo .site-header { position: relative; justify-content: center; }
+  .site-header a.logo { margin: 0 auto; max-width: calc(100% - 100px); text-align: center; }
+  .site-header a.logo,
+  .site-header a.logo * { font-size: clamp(0.85rem, 4.2vw, 1.15rem); }
+  .site-header .hamburger { position: absolute; top: 31px; right: 20px; }
+}
+
+/* ============================================================
+   FANCY FOOTER: flowing gradient that fills the whole bottom
+   ============================================================ */
+.theme-demo .site-footer {
+  margin: 40px -14px -14px;
+  padding: 38px 20px 34px;
+  border-top: 2px solid #d4af37;
+  color: #f6e7b4;
+  text-align: center;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  background:
+    linear-gradient(90deg, #000000 33.3%, #c8102e 33.3% 66.6%, #e6b422 66.6%) top / 100% 5px no-repeat,
+    linear-gradient(115deg, #050506, #4a0710, #7a1018, #3a2406, #0a1230, #050506) 0 0 / 300% 100%;
+  box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.3);
+  animation: footer-flow 14s ease-in-out infinite alternate;
+}
+@keyframes footer-flow { to { background-position: 0 0, 100% 0; } }
+.theme-demo .site-footer p { margin: 0; }
+.theme-demo .site-footer p + p { margin-top: 8px; }
+.theme-demo:has(.switch:checked) .site-footer { color: #f6e7b4; }
+.theme-demo .site-footer a,
+.theme-demo:has(.switch:checked) .site-footer a { color: #ffd36b; }
+.theme-demo .site-footer a:hover,
+.theme-demo .site-footer a:focus-visible { color: #ffffff; }
+
+/* Small gold stars above and below the copyright line */
+.theme-demo .site-footer::before,
+.theme-demo .site-footer::after {
+  content: "\2726  \2726  \2726";
+  display: block;
+  color: #d4af37;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  white-space: pre;
+}
+.theme-demo .site-footer::before { margin-bottom: 14px; }
+.theme-demo .site-footer::after { margin-top: 14px; }
+
+@media (max-width: 767px) {
+  .theme-demo .site-footer { font-size: 0.85rem; letter-spacing: 0.08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-demo .site-footer { animation: none; }
+}
+
+/* ---------- History photos: black and white fades into color when opened ---------- */
+.pop-up:popover-open img[src$="-color.jpg"] { animation: to-color 1.6s ease 0.2s both; }
+@keyframes to-color { from { filter: grayscale(1); } to { filter: grayscale(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .pop-up:popover-open img[src$="-color.jpg"] { animation: none; }
+}
+
+/* ============================================================
+   FANCY CAR CARDS AND FUN FACT DESCRIPTION BOX
+   burgundy gradient in light mode, midnight blue in dark mode
+   ============================================================ */
+body .theme-demo .card-grid .card,
+body .theme-demo .text-block:has(.pop-button) {
+  background: linear-gradient(135deg, var(--light-mix, #2a0309, #6e0f1c, #9a2430, #5a0c18, #2a0309)) 0 0 / 300% 300%;
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2), 0 14px 30px rgba(60, 0, 8, 0.35);
+  color: #fff6dc;
+  animation: box-flow 12s ease-in-out infinite alternate;
+}
+body .theme-demo:has(.switch:checked) .card-grid .card,
+body .theme-demo:has(.switch:checked) .text-block:has(.pop-button) {
+  background: linear-gradient(135deg, var(--dark-mix, #070b1a, #152552, #2b2f6b, #3a1330, #070b1a)) 0 0 / 300% 300%;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.16), 0 14px 30px rgba(0, 0, 0, 0.55);
+  color: #fff6dc;
+}
+@keyframes box-flow { to { background-position: 100% 100%; } }
+
+/* Car names: engraved gold capitals with a thin line under them */
+body .theme-demo .card-grid .card .card-title {
+  font-family: Cinzel, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd97a;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+body .theme-demo .card-grid .card .card-title::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 2px;
+  margin: 8px auto 4px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+/* Card text and description: elegant serif in warm cream */
+body .theme-demo .card-grid .card .card-text,
+body .theme-demo .text-block:has(.pop-button) > p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #fff6dc;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+body .theme-demo:has(.switch:checked) .text-block:has(.pop-button) > p { color: #fff6dc; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }
+body .theme-demo .text-block:has(.pop-button) > p { font-size: 1.3rem; }
+
+/* Gold glow when hovering a card */
+body .theme-demo .card-grid .card:hover,
+body .theme-demo .card-grid .card:focus-within,
+body .theme-demo:has(.switch:checked) .card-grid .card:hover,
+body .theme-demo:has(.switch:checked) .card-grid .card:focus-within {
+  border-color: #ffd97a;
+  box-shadow: 0 0 0 4px rgba(255, 217, 122, 0.4), 0 18px 36px rgba(212, 175, 55, 0.4);
+}
+
+@media (max-width: 767px) {
+  body .theme-demo .text-block:has(.pop-button) > p { font-size: 1.18rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .theme-demo .card-grid .card,
+  body .theme-demo .text-block:has(.pop-button) { animation: none; }
+}
+
+/* ---------- History cards: colors matched to each picture ---------- */
+.card-grid .card:has(img[src*="images/HM"]) {
+  --light-mix: #04231a, #0d4a33, #17684a, #4a1a14, #04231a;
+  --dark-mix: #02110c, #07301f, #0e4a30, #2a0d0a, #02110c;
+}
+.card-grid .card:has(img[src*="images/HP"]) {
+  --light-mix: #221704, #59420f, #7a5c17, #1b2a55, #221704;
+  --dark-mix: #120c02, #33260a, #4a3810, #0d1530, #120c02;
+}
+.card-grid .card:has(img[src*="images/HA"]) {
+  --light-mix: #2a0309, #6e0f1c, #9a2430, #1f3a18, #2a0309;
+  --dark-mix: #150104, #3d0710, #5c101c, #0f2009, #150104;
+}
+.card-grid .card:has(img[src*="images/HB"]) {
+  --light-mix: #05182e, #10446e, #1d6193, #0e2450, #05182e;
+  --dark-mix: #020b17, #08233b, #0e3656, #07122c, #020b17;
+}
+
+
+/* ---------- Benefits, Brands and Why cards: colors matched to each picture ---------- */
+.card-grid .card:has(img[src*="images/IA."]) {
+  --light-mix: #03201c, #0b4a3a, #176845, #0b4a3a, #03201c;
+  --dark-mix: #01110f, #06281f, #0c3925, #06281f, #01110f;
+}
+.card-grid .card:has(img[src*="images/IB."]) {
+  --light-mix: #101114, #383b42, #701a22, #383b42, #101114;
+  --dark-mix: #08090b, #1e2024, #3d0e12, #1e2024, #08090b;
+}
+.card-grid .card:has(img[src*="images/IM."]) {
+  --light-mix: #1a1240, #8a3a0c, #232a7a, #8a3a0c, #1a1240;
+  --dark-mix: #0e0923, #4b1f06, #131743, #4b1f06, #0e0923;
+}
+.card-grid .card:has(img[src*="images/IP."]) {
+  --light-mix: #2b1204, #7c3d14, #14406e, #7c3d14, #2b1204;
+  --dark-mix: #170902, #44210b, #0b233c, #44210b, #170902;
+}
+.card-grid .card:has(img[src*="images/AL."]) {
+  --light-mix: #08080a, #2c2e33, #55585f, #2c2e33, #08080a;
+  --dark-mix: #040405, #18191c, #2e3034, #18191c, #040405;
+}
+.card-grid .card:has(img[src*="images/BL."]) {
+  --light-mix: #04060c, #14468c, #245fa9, #14468c, #04060c;
+  --dark-mix: #020306, #0b264d, #14355f, #0b264d, #020306;
+}
+.card-grid .card:has(img[src*="images/ML."]) {
+  --light-mix: #10171d, #34434f, #53616d, #34434f, #10171d;
+  --dark-mix: #080c0f, #1c242b, #2d353b, #1c242b, #080c0f;
+}
+.card-grid .card:has(img[src*="images/PL."]) {
+  --light-mix: #120a03, #7c1a18, #735420, #7c1a18, #120a03;
+  --dark-mix: #090501, #440e0d, #3f2e11, #440e0d, #090501;
+}
+.card-grid .card:has(img[src*="images/rs7."]) {
+  --light-mix: #081634, #1c437a, #7a3c4c, #1c437a, #081634;
+  --dark-mix: #040c1c, #0f2443, #432129, #0f2443, #040c1c;
+}
+.card-grid .card:has(img[src*="images/mayback."]) {
+  --light-mix: #090a0b, #262b29, #6d5210, #262b29, #090a0b;
+  --dark-mix: #040506, #141716, #3b2d08, #141716, #040506;
+}
+.card-grid .card:has(img[src*="images/gt3rs."]) {
+  --light-mix: #222428, #53565c, #90141c, #53565c, #222428;
+  --dark-mix: #121316, #2d2f32, #4f0b0f, #2d2f32, #121316;
+}
+.card-grid .card:has(img[src*="images/g82."]) {
+  --light-mix: #0b0c0b, #2a2d29, #70400f, #2a2d29, #0b0c0b;
+  --dark-mix: #060606, #171816, #3d2308, #171816, #060606;
+}
+
+/* ---------- Fun Fact button: always centered on its own line below the text ---------- */
+body .theme-demo .text-block .pop-button[popovertarget^="pop-"] {
+  display: block;
+  width: fit-content;
+  margin: 18px auto 0;
+}
+
+/* ---------- "Genres" heading: small and subtle ---------- */
+body .theme-demo .wrapper > h2:has(+ .card-grid) {
+  width: fit-content;
+  margin: 28px auto 20px;
+  padding: 5px 22px;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3a2a2e !important;
+  text-shadow: none !important;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(154, 122, 40, 0.5);
+  border-radius: 999px;
+}
+body .theme-demo:has(.switch:checked) .wrapper > h2:has(+ .card-grid) {
+  color: #e6dcc3 !important;
+  background: rgba(28, 36, 48, 0.75);
+}
+
+/* ---------- About and Template: colored bubbles with fancy fonts ---------- */
+body .theme-demo .page-main section.flex-row {
+  color: #fff6dc;
+  background: linear-gradient(135deg, #0b1230, #2a1b52, #5a0c2a, #0b1230) 0 0 / 300% 300%;
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18), 0 14px 30px rgba(0, 0, 0, 0.3);
+  animation: box-flow 14s ease-in-out infinite alternate;
+}
+/* second bubble (About) and the Template bubble: German black, red and gold */
+body .theme-demo .page-main section.flex-row + section.flex-row,
+body .theme-demo .page-main h2 + section.flex-row {
+  background-image: linear-gradient(135deg, #0b0b0d, #6e0f14, #6b4e0c, #0b0b0d);
+}
+body .theme-demo:has(.switch:checked) .page-main section.flex-row {
+  color: #fff6dc;
+  background-color: #070b1a;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.14), 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+body .theme-demo .page-main section.flex-row .flex-text p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #fff6dc;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+body .theme-demo .page-main section.flex-row .section-title {
+  font-family: Cinzel, Georgia, serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  color: #ffd97a;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  margin-bottom: 12px;
+}
+
+/* "Struggling With Finding The Right Car?" */
+body .theme-demo .page-main .wrapper > h2:has(+ .flex-row) {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px auto 22px;
+  padding: 10px 20px;
+  font-family: "Cinzel Decorative", Cinzel, Georgia, serif;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  line-height: 1.35;
+  color: #ffd97a;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  background: linear-gradient(120deg, #0b0b0d, #5a0c18, #14204a);
+  border: 2px solid #d4af37;
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  body .theme-demo .page-main section.flex-row { animation: none; }
+}
+
+/* deeper versions of the bubble colors in dark mode */
+body .theme-demo:has(.switch:checked) .page-main section.flex-row {
+  background-image: linear-gradient(135deg, #060a1c, #170f30, #33061a, #060a1c);
+}
+body .theme-demo:has(.switch:checked) .page-main section.flex-row + section.flex-row,
+body .theme-demo:has(.switch:checked) .page-main h2 + section.flex-row {
+  background-image: linear-gradient(135deg, #060607, #3d080b, #3a2a06, #060607);
+}
+
+/* ---------- About: white oval behind my photo ---------- */
+body .theme-demo .page-main button.flex-media[popovertarget="me-photo"] {
+  position: relative;
+  align-self: center;
+  aspect-ratio: 4 / 5;
+  width: 54%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 !important;
+  border-radius: 50%;
+  background: none !important;
+  isolation: isolate;
+}
+body .theme-demo .page-main button.flex-media[popovertarget="me-photo"] > img {
+  position: absolute;
+  z-index: 1;
+  top: 1%;
+  left: 1%;
+  width: 98% !important;
+  height: 98%;
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(ellipse farthest-side, #000 82%, transparent 112%);
+  mask-image: radial-gradient(ellipse farthest-side, #000 82%, transparent 112%);
+}
+@media (max-width: 767px) {
+  body .theme-demo .page-main button.flex-media[popovertarget="me-photo"] { width: 100%; }
+}
+/* thin gold ring to frame it */
+body .theme-demo .page-main button.flex-media[popovertarget="me-photo"]::after {
+  content: "";
+  position: absolute;
+  inset: -3%;
+  z-index: 2;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+}
+/* the oval: solid white up top by my head, fading away toward the bottom */
+body .theme-demo .page-main button.flex-media[popovertarget="me-photo"]::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  border-radius: 50%;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.45) 35%, rgba(255, 255, 255, 0.88) 62%, #ffffff 76%);
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 82%, transparent 100%);
+}
+/* room around the oval so the bubble never cuts it off */
+body .theme-demo .page-main button.flex-media[popovertarget="me-photo"] { margin: 16px 0 16px 26px; }
+@media (max-width: 767px) {
+  body .theme-demo .page-main button.flex-media[popovertarget="me-photo"] { width: 90%; margin: 16px auto; }
+}
+
+/* ---------- Heading and subheading: fancy fonts, a touch of color, animated underline ---------- */
+body .theme-demo .hero h1.hero-title,
+body .theme-demo .hero p.hero-text {
+  cursor: pointer;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background-image: linear-gradient(90deg, #d62000, #ffd97a, #d62000);
+  background-repeat: no-repeat;
+  background-position: 50% calc(100% - 6px);
+  background-size: 0% 3px;
+  padding-bottom: 14px;
+  transition: background-size 0.45s ease, border-color 0.3s ease;
+}
+body .theme-demo .hero h1.hero-title {
+  font-family: "Cinzel Decorative", Cinzel, Georgia, serif;
+  letter-spacing: 0.05em;
+  color: #ffd97a;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+body .theme-demo .hero p.hero-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #fff6dc;
+}
+body .theme-demo .hero h1.hero-title:hover,
+body .theme-demo .hero p.hero-text:hover {
+  background-size: 82% 3px;
+  border-color: #ffd97a;
+}
+
+/* ---------- Glide to Top: fancy button ---------- */
+body .theme-demo .pop-button[onclick*="scrollTo"]:not(#clear-rating) {
+  padding: 14px 34px;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd97a;
+  background: linear-gradient(120deg, #0b0b0d, #6e0f1c, #1b2a63, #0b0b0d) 0 0 / 300% 100%;
+  border: 2px solid #d4af37;
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.22), 0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: translate 0.25s ease, box-shadow 0.25s ease, background-position 0.8s ease;
+}
+body .theme-demo .pop-button[onclick*="scrollTo"]:not(#clear-rating):hover,
+body .theme-demo .pop-button[onclick*="scrollTo"]:not(#clear-rating):focus-visible {
+  color: #ffffff;
+  background: linear-gradient(120deg, #0b0b0d, #6e0f1c, #1b2a63, #0b0b0d) 100% 0 / 300% 100%;
+  border-color: #ffd97a;
+  box-shadow: 0 0 0 5px rgba(255, 217, 122, 0.45), 0 12px 26px rgba(110, 15, 28, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .theme-demo .hero h1.hero-title,
+  body .theme-demo .hero p.hero-text,
+  body .theme-demo .pop-button[onclick*="scrollTo"]:not(#clear-rating) { transition: none; }
+}
+
+/* ---------- Heading + subheading: joined together, split by a gold line ---------- */
+body .theme-demo .hero h1.hero-title:has(+ .hero-text) {
+  margin-bottom: 0;
+  padding-left: 34px;
+  padding-right: 34px;
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+}
+body .theme-demo .hero h1.hero-title + p.hero-text {
+  margin-top: 0;
+  border-top: 2px solid #d4af37;
+  border-radius: 18px;
+}
+body .theme-demo .hero h1.hero-title:has(+ .hero-text):hover { border-color: #ffd97a; }
+
+/* ---------- Big top picture: fills the full width and is never cut off ---------- */
+body .theme-demo .hero img.hero-image {
+  width: calc(100% + 28px);
+  max-width: none;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  margin-left: -14px;
+  margin-right: -14px;
+}
+
+/* ---------- Home: fancy 5 star review box ---------- */
+body .theme-demo #effect-12 {
+  max-width: 480px;
+  margin: 24px auto;
+  padding: 26px 24px 24px;
+  background: linear-gradient(160deg, #ffffff 0%, #ffffff 55%, #f7f0e0 100%);
+  color: #2a2226;
+  border: 1.5px solid #c9a646;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 5px #ffffff, inset 0 0 0 6px rgba(201, 166, 70, 0.55), 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+body .theme-demo #effect-12 h3 {
+  margin: 4px 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: #4a1620;
+}
+body .theme-demo #effect-12 h3::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 2px;
+  margin: 10px auto 4px;
+  background: linear-gradient(90deg, transparent, #c9a646, transparent);
+}
+body .theme-demo #effect-12 .stars label { font-size: 2.7rem; color: #cfc7b4; }
+body .theme-demo #effect-12 .stars label:hover,
+body .theme-demo #effect-12 .stars label:hover ~ label,
+body .theme-demo #effect-12 .stars input:checked ~ label {
+  color: #d9a11e;
+  text-shadow: 0 2px 8px rgba(217, 161, 30, 0.4);
+}
+body .theme-demo #effect-12 #clear-rating {
+  margin-top: 10px;
+  padding: 8px 24px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #4a1620;
+  background: #ffffff;
+  border: 1.5px solid #c9a646;
+}
+body .theme-demo #effect-12 #clear-rating:hover { background: #4a1620; color: #ffffff; }
+
+/* dark mode: deep navy with white lettering */
+body .theme-demo:has(.switch:checked) #effect-12 {
+  background: linear-gradient(160deg, #232b3a 0%, #171d29 100%);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 5px #1b2230, inset 0 0 0 6px rgba(201, 166, 70, 0.55), 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+body .theme-demo:has(.switch:checked) #effect-12 h3 { color: #ffffff; }
+body .theme-demo:has(.switch:checked) #effect-12 .stars label { color: #6b7688; }
+body .theme-demo:has(.switch:checked) #effect-12 .stars label:hover,
+body .theme-demo:has(.switch:checked) #effect-12 .stars label:hover ~ label,
+body .theme-demo:has(.switch:checked) #effect-12 .stars input:checked ~ label { color: #ffc933; }
+/* phones: let the review box use the screen width so nothing is cut off */
+@media (max-width: 500px) {
+  body .theme-demo #effect-12 {
+    width: calc(100vw - 32px);
+    max-width: none;
+    margin-left: calc(50% - 50vw + 16px);
+    padding: 22px 14px 20px;
+  }
+  body .theme-demo #effect-12 h3 { font-size: 1.5rem; }
+  body .theme-demo #effect-12 .stars label { font-size: 2.2rem; }
+}
+@media (max-width: 360px) {
+  body .theme-demo #effect-12 .stars label { font-size: 1.85rem; }
 }

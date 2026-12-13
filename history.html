@@ -65,6 +65,51 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
+<style>
+  /* Shooting stars across the whole page background */
+  .theme-demo { position: relative; isolation: isolate; }
+  .star-field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .star-layer { position: absolute; top: -60px; bottom: -700px; left: -40px; right: -40px; will-change: transform; }
+
+  /* Each meteor is tilted so it flies down and to the right */
+  .meteor { position: absolute; transform: rotate(32deg); }
+  .shoot { display: flex; align-items: center; animation: shoot linear infinite; }
+  .tail { display: block; height: 2px; border-radius: 2px; margin-right: -4px; background: linear-gradient(to right, transparent, var(--tail)); }
+  .shoot svg { display: block; position: relative; fill: var(--head); stroke: var(--edge); stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 0 4px var(--tail)); }
+
+  @keyframes shoot {
+    0%   { transform: translateX(-140px); opacity: 0; }
+    15%  { opacity: 1; }
+    75%  { opacity: 1; }
+    100% { transform: translateX(180px); opacity: 0; }
+  }
+
+  /* Star colors from the top picture: blue, yellow and black */
+  /* Light mode */
+  .star-red { --head: #1f6fc4; --edge: #ffffff; --tail: #1f6fc4; }
+  .star-black { --head: #111111; --edge: #ffffff; --tail: #111111; }
+  .star-white { --head: #f5c230; --edge: #5a4300; --tail: #a87800; }
+
+  /* Dark mode */
+  .theme-demo:has(.switch:checked) .star-red { --head: #4da3f5; --edge: #06182b; --tail: #6fb6ff; }
+  .theme-demo:has(.switch:checked) .star-black { --head: #000000; --edge: #d6dbe6; --tail: #aab4c6; }
+  .theme-demo:has(.switch:checked) .star-white { --head: #ffd34d; --edge: #3d2c00; --tail: #ffd34d; }
+
+  /* Soft halo so text stays easy to read over the stars */
+  .theme-demo .text-block p, .theme-demo .wrapper > h2 { text-shadow: 0 0 6px #ffffff, 0 0 12px #ffffff; }
+  .theme-demo:has(.switch:checked) .text-block p, .theme-demo:has(.switch:checked) .wrapper > h2 { text-shadow: 0 0 6px #000000, 0 0 12px #000000; }
+
+  /* No flying for visitors who turn motion off */
+  @media (prefers-reduced-motion: reduce) { .shoot { animation: none; } }
+
+  /* White box behind the description and Fun Fact button (dark box in dark mode) */
+  .theme-demo .text-block { background-color: #ffffff; padding: 20px 24px; border: 1.5px solid #9e2a18; border-radius: 20px; box-shadow: 0 0 0 4px rgba(214, 32, 0, 0.1), 0 10px 24px rgba(0, 0, 0, 0.12); }
+  .theme-demo:has(.switch:checked) .text-block { background-color: #1c2430; color: #f5f7fa; border-color: #ffb4a6; box-shadow: 0 0 0 4px rgba(255, 180, 166, 0.14), 0 10px 26px rgba(0, 0, 0, 0.5); }
+
+  /* Heading and subheading boxes: same darker black as the Contact page */
+  .hero h1.hero-title,
+  .hero p.hero-text { background-color: rgba(0, 0, 0, 0.85); }
+</style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +119,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   <!-- PAGE TOP: filled in from includes/header.html -->
 <div id="page-top"></div>
+
+  <!-- Shooting star layers: far, middle and near. Nearer layers move more. -->
+  <div class="star-field" aria-hidden="true">
+    <div class="star-layer" data-speed="0.12" data-count="60" data-size="8"></div>
+    <div class="star-layer" data-speed="0.3"  data-count="30" data-size="13"></div>
+    <div class="star-layer" data-speed="0.55" data-count="14" data-size="20"></div>
+  </div>
+
 
 <main class="page-main">
 
@@ -116,7 +169,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <h3 class="card-title">Audi</h3>
     <p class="card-text">Audi was founded by August Horch, who started his first car company in 1899. The Audi name was introduced in 1910. The company became known for its advanced engineering and its famous four-ring logo. Today, Audi produces luxury cars and high-performance models.</p>
      <div id="rs7" class="pop-up" popover>
-    <img src="images/HA.png" alt="Hand-lettered menu for a coffee shop">
+    <img src="images/HA-color.jpg" alt="Early Audi car, in color">
   </div>
   </div>
 
@@ -127,7 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <h3 class="card-title">Mercedes</h3>
     <p class="card-text">Mercedes-Benz began with Carl Benz, who created the first practical automobile in 1886. Over time, the company grew into one of the world's most recognized luxury car brands. Today, Mercedes-Benz is known for combining comfort, technology, safety, and performance.</p>
      <div id="mayback" class="pop-up" popover>
-    <img src="images/HM.png" alt="Hand-lettered menu for a coffee shop">
+    <img src="images/HM-color.jpg" alt="The 1886 Benz car, in color">
   </div>
   </div>
 
@@ -138,7 +191,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <h3 class="card-title">Porsche</h3>
     <p class="card-text">Ferdinand Porsche started an engineering company in 1931, but the first car to carry the Porsche name was the 356, introduced in 1948. Porsche became famous for building stylish, powerful sports cars. Today, it is known worldwide for models like the 911 and its electric vehicles.</p>
      <div id="gt3rs" class="pop-up" popover>
-    <img src="images/HP.png" alt="Hand-lettered menu for a coffee shop">
+    <img src="images/HP-color.jpg" alt="Early Porsche car, in color">
   </div>
   </div>
 
@@ -149,7 +202,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <h3 class="card-title">BMW</h3>
     <p class="card-text">BMW was founded in Germany in 1916 and originally focused on building aircraft engines. The company later started making motorcycles in 1923 and entered the automobile industry in 1928. Its first car was the BMW 3/15, also known as the Dixi. Today, BMW is known for its luxury vehicles, sporty designs, and performance.</p>
      <div id="g82" class="pop-up" popover>
-    <img src="images/HB.png" alt="Hand-lettered menu for a coffee shop">
+    <img src="images/HB-color.jpg" alt="Early BMW car, in color">
   </div>
   </div>
 
@@ -164,6 +217,61 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 <div id="page-bottom"></div>
+
+<!-- Shooting stars -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var layers = document.querySelectorAll(".star-field .star-layer");
+  var colors = ["star-red", "star-black", "star-white"];
+  var star = "M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 17.6l-6.4 3.6 1.4-7.2-5.3-5 7.2-.9z";
+
+  // Same "random" layout on every visit
+  var seed = 7;
+  function random() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+
+  layers.forEach(function (layer) {
+    var html = "";
+    for (var i = 0; i < Number(layer.dataset.count); i++) {
+      var size = Number(layer.dataset.size) * (0.7 + random() * 0.6);
+      var time = 4 + random() * 5;          // seconds for one flight
+      var delay = -random() * time;         // start partway through
+      html += '<span class="meteor" style="left:' + (random() * 100) + '%;top:' + (random() * 100) + '%">' +
+        '<span class="shoot ' + colors[i % 3] + '" style="animation-duration:' + time + 's;animation-delay:' + delay + 's">' +
+        '<i class="tail" style="width:' + (size * 5) + 'px"></i>' +
+        '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '"><path d="' + star + '"/></svg>' +
+        '</span></span>';
+    }
+    layer.innerHTML = html;
+  });
+
+  // Leave the layers still for visitors who turn motion off
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var mouseX = 0, mouseY = 0, waiting = false;
+
+  function move() {
+    waiting = false;
+    layers.forEach(function (layer) {
+      var speed = Number(layer.dataset.speed);
+      var x = mouseX * speed * 60;
+      var y = -Math.min(640, window.scrollY * speed) + mouseY * speed * 40;
+      layer.style.transform = "translate(" + x + "px, " + y + "px)";
+    });
+  }
+  function update() {
+    if (!waiting) { waiting = true; requestAnimationFrame(move); }
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("mousemove", function (e) {
+    mouseX = e.clientX / window.innerWidth - 0.5;
+    mouseY = e.clientY / window.innerHeight - 0.5;
+    update();
+  });
+  update();
+});
+</script>
 
     </body>
     </html>

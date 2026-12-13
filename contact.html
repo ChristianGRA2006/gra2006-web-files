@@ -68,11 +68,65 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
+<style>
+  /* Parallax stars across the whole page background */
+  .theme-demo { position: relative; isolation: isolate; }
+  .star-field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .star-layer { position: absolute; top: -60px; bottom: -700px; left: -40px; right: -40px; will-change: transform; }
+  .star-layer svg { position: absolute; }
+  /* Darker box behind "Contact Me" */
+  .hero h1.hero-title { background-color: rgba(0, 0, 0, 0.85); }
+
+  /* Each star has a thin outline so it shows up on any background */
+  .star-red   { fill: #d62000; stroke: #ffffff; }
+  .star-black { fill: #0b0b0f; stroke: #ffffff; }
+  .star-white { fill: #ffffff; stroke: #0b0b0f; }
+  .star-layer path { stroke-width: 1.2; stroke-linejoin: round; }
+
+  .theme-demo:has(.switch:checked) .star-red   { fill: #ff4b33; stroke: #2b0500; }
+  .theme-demo:has(.switch:checked) .star-black { fill: #000000; stroke: #c9d1de; }
+  .theme-demo:has(.switch:checked) .star-white { fill: #ffffff; stroke: #5a6b80; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Fancy contact box */
+  .theme-demo #contact-form {
+    background: linear-gradient(160deg, #4a0e16, #24101a 55%, #140c12);
+    color: #fff6e6; border: 1.5px solid #e6c36a; padding: 32px 28px;
+  }
+  .theme-demo:has(.switch:checked) #contact-form {
+    background: linear-gradient(160deg, #1d2d52, #121a30 55%, #0b0f1c);
+    color: #fff6e6; border-color: #e6c36a;
+  }
+  .theme-demo #contact-form label {
+    font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 1.05rem;
+    letter-spacing: 0.08em; color: #f3d483; margin-bottom: 4px;
+  }
+  .theme-demo #contact-form input,
+  .theme-demo #contact-form textarea {
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.2rem;
+    padding: 4px 16px; color: #1d1216; background: #fffaf0; border: 2px solid #e6c36a;
+  }
+  .theme-demo:has(.switch:checked) #contact-form input,
+  .theme-demo:has(.switch:checked) #contact-form textarea { color: #fff6e6; background: #080b14; }
+  .theme-demo #contact-form input:user-invalid { border: 2px dashed #ff8a7a; }
+  .theme-demo #contact-form button {
+    font-family: Cinzel, Georgia, serif; letter-spacing: 0.08em;
+    border: 1.5px solid #e6c36a;
+  }
+</style>
 </head>
 <body>
 
   <!-- PAGE TOP: filled in from includes/header.html -->
   <div id="page-top"></div>
+
+  <!-- Star layers: far, middle and near. Nearer layers move more. -->
+  <div class="star-field" aria-hidden="true">
+    <div class="star-layer" data-speed="0.12" data-count="130" data-size="10"></div>
+    <div class="star-layer" data-speed="0.3"  data-count="65"  data-size="18"></div>
+    <div class="star-layer" data-speed="0.55" data-count="28"  data-size="30"></div>
+  </div>
 
   <main class="page-main">
 
@@ -115,6 +169,58 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 
 <div id="page-bottom"></div>
+
+<!-- Parallax stars -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var field = document.querySelector(".star-field");
+  var layers = field.querySelectorAll(".star-layer");
+  var colors = ["star-red", "star-black", "star-white"];
+  var star = "M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 17.6l-6.4 3.6 1.4-7.2-5.3-5 7.2-.9z";
+
+  // Same "random" layout on every visit
+  var seed = 7;
+  function random() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+
+  layers.forEach(function (layer) {
+    var html = "";
+    for (var i = 0; i < Number(layer.dataset.count); i++) {
+      var size = Number(layer.dataset.size) * (0.7 + random() * 0.6);
+      html += '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" style="left:' +
+        (random() * 100) + '%;top:' + (random() * 100) + '%"><path class="' + colors[i % 3] +
+        '" d="' + star + '"/></svg>';
+    }
+    layer.innerHTML = html;
+  });
+
+  // Leave the stars still for visitors who turn motion off
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var mouseX = 0, mouseY = 0, waiting = false;
+
+  function move() {
+    waiting = false;
+    layers.forEach(function (layer) {
+      var speed = Number(layer.dataset.speed);
+      var x = mouseX * speed * 60;
+      var y = -Math.min(640, window.scrollY * speed) + mouseY * speed * 40;
+      layer.style.transform = "translate(" + x + "px, " + y + "px)";
+    });
+  }
+  function update() {
+    if (!waiting) { waiting = true; requestAnimationFrame(move); }
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("mousemove", function (e) {
+    mouseX = e.clientX / window.innerWidth - 0.5;
+    mouseY = e.clientY / window.innerHeight - 0.5;
+    update();
+  });
+  update();
+});
+</script>
 
 </body>
 </html>
